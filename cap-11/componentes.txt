@@ -1,0 +1,51 @@
+# Archivo de componentes eléctricos
+# Formato: Designacion,Codigo,Tipo,Corriente,Voltaje
+# Este archivo contiene componentes válidos e inválidos para probar el validador
+
+# ========================================
+# COMPONENTES VÁLIDOS
+# ========================================
+
+K1,3RT2026-1BB40,Contactor,25.0,400
+K2,3RT2036-1BB40,Contactor,40.0,400
+K3,3RT2046-1BB40,Contactor,65.0,400
+Q1,3RV2011-1JA10,Guardamotor,4.5,400
+Q2,3RV2021-4MA10,Guardamotor,16.0,400
+M1,WEG-7.5KW,Motor,15.2,400
+M2,SIEMENS-11KW,Motor,22.5,400
+F1,SIBA-63A,Fusible,63.0,400
+X1,PHOENIX-24V,Relé,0.5,24
+
+# ========================================
+# COMPONENTES CON ERRORES (para testing)
+# ========================================
+
+# Error: Corriente negativa
+K10,3RT2026-1BB40,Contactor,-10.0,400
+
+# Error: Designación vacía
+,3RT2026-1BB40,Contactor,25.0,400
+
+# Error: Código muy corto
+K11,ABC,Contactor,25.0,400
+
+# Error: Voltaje no estándar
+K12,3RT2026-1BB40,Contactor,25.0,999
+
+# Error: Corriente no es número
+K13,3RT2026-1BB40,Contactor,abc,400
+
+# Error: Más campos de los esperados
+K14,3RT2026-1BB40,Contactor,25.0,400,extra
+
+# Error: Menos campos de los esperados
+K15,3RT2026-1BB40,Contactor
+
+# Error: Designación muy corta
+X,SHORT-CODE,Contactor,25.0,400
+
+# Error: Designación no comienza con letra
+1K,3RT2026-1BB40,Contactor,25.0,400
+
+# Error: Corriente excede límite
+K16,MEGA-SWITCH,Contactor,15000.0,400
